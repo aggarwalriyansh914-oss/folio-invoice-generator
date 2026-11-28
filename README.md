@@ -20,6 +20,13 @@ built for freelancers and small businesses.
 
 ---
 
+## Live Demo
+
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Launch_Folio-176b65?style=for-the-badge&logo=vercel&logoColor=white)](https://folio-invoice-generator.vercel.app/)
+
+Experience Folio directly in your browser.
+No installation or setup required.
+
 ## About the Project
 
 Folio is a web-based Freelance Invoice Generator
