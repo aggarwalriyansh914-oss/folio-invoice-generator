@@ -1,0 +1,856 @@
+
+/* ========================================
+   1. Theme Variables
+======================================== */
+
+:root {
+    --background: #f3f6f5;
+    --surface: #ffffff;
+    --border: #dce4e2;
+    --text: #182b35;
+    --muted: #52666b;
+    --accent: #176b65;
+    --accent-hover: #10534e;
+    --accent-light: #e7f3f0;
+    --danger: #c03939;
+}
+
+
+/* ========================================
+   2. Basic Styling
+======================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.5;
+    color-scheme: light;
+}
+
+h1, h2, h3, p {
+    margin: 0;
+}
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* ========================================
+   3. Navigation Bar
+======================================== */
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 6%;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 29px;
+    font-weight: bold;
+    color: var(--accent);
+}
+
+.brand img {
+    width: 36px;
+    height: 36px;
+}
+
+nav {
+    display: flex;
+    gap: 10px;
+}
+
+.nav-button {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid transparent;
+}
+
+.nav-button.active {
+    background: var(--accent-light);
+    color: var(--accent);
+    border-color: #cce4de;
+}
+
+.nav-button:hover {
+    background: var(--accent-light);
+    color: var(--accent);
+}
+
+
+/* ========================================
+   4. Main Container
+======================================== */
+
+main {
+    max-width: 1450px;
+    margin: auto;
+    padding: 35px 5%;
+}
+
+
+/* ========================================
+   5. Introduction Section
+======================================== */
+
+.hero {
+    margin-bottom: 30px;
+}
+
+.eyebrow {
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    margin-bottom: 10px;
+}
+
+.hero h1 {
+    font-size: clamp(28px, 4vw, 46px);
+    letter-spacing: -1.5px;
+    line-height: 1.2;
+    max-width: 850px;
+}
+
+.hero h1 span {
+    color: var(--accent);
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 12px;
+}
+
+
+/* ========================================
+   6. Dashboard Cards
+======================================== */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.025);
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+}
+
+.stat-card p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.stat-card h2 {
+    font-size: 27px;
+    overflow-wrap: anywhere;
+}
+
+.green {
+    color: var(--accent);
+}
+
+
+/* ========================================
+   7. Workspace Layout
+======================================== */
+
+.workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.editor {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px;
+    min-width: 0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.025);
+}
+
+.panel h2 {
+    font-size: 20px;
+    margin-bottom: 18px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.section-heading h2 {
+    margin: 0;
+}
+
+.description {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+
+/* ========================================
+   8. Forms and Input Fields
+======================================== */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+label {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+}
+
+input, select {
+    width: 100%;
+    min-width: 0;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 11px 12px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus, select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(23, 107, 101, 0.08);
+}
+
+input[readonly] {
+    background: #f0f4f3;
+    color: var(--muted);
+}
+
+input::placeholder {
+    color: #82918f;
+}
+
+
+/* ========================================
+   9. Buttons
+======================================== */
+
+button {
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: var(--accent);
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 11px 16px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+button:hover {
+    background: var(--accent-hover);
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.secondary {
+    background: var(--surface);
+    border-color: var(--border);
+    color: var(--accent);
+}
+
+.secondary:hover {
+    background: var(--accent-light);
+}
+
+.danger {
+    background: #fff5f5;
+    border-color: #f0d0d0;
+    color: var(--danger);
+}
+
+.danger:hover {
+    background: #ffe5e5;
+}
+
+.small-button {
+    font-size: 12px;
+    padding: 6px 10px;
+}
+
+
+/* ========================================
+   10. API Client Section
+======================================== */
+
+.api-section {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.api-section small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+
+/* ========================================
+   11. Service Selection Form
+======================================== */
+
+.item-form {
+    display: grid;
+    grid-template-columns: 2fr 1fr auto;
+    align-items: end;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+
+/* ========================================
+   12. Search and Sorting
+======================================== */
+
+.toolbar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.toolbar input {
+    flex: 1.5;
+    width: 0;
+}
+
+.toolbar select {
+    flex: 1;
+    width: 0;
+}
+
+
+/* ========================================
+   13. Tables
+======================================== */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    text-align: left;
+}
+
+th, td {
+    padding: 12px 8px;
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+    background: #f0f5f3;
+    color: var(--muted);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+tbody tr:hover {
+    background: #f8fbfa;
+}
+
+td {
+    overflow-wrap: anywhere;
+}
+
+td input {
+    width: 65px;
+    padding: 7px;
+}
+
+.table-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.empty {
+    text-align: center;
+    padding: 25px;
+    color: var(--muted);
+}
+
+
+/* ========================================
+   14. GST and Billing Totals
+======================================== */
+
+.billing {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 30px;
+    margin-top: 25px;
+    align-items: start;
+}
+
+.totals {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.sum {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 13px;
+}
+
+.grand {
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--accent);
+}
+
+.invoice-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.invoice-actions button {
+    flex: 1;
+}
+
+
+/* ========================================
+   15. Live Invoice Preview
+======================================== */
+
+.preview {
+    position: sticky;
+    top: 20px;
+    min-width: 0;
+}
+
+.preview-label {
+    margin-bottom: 12px;
+}
+
+.paper {
+    background: #ffffff;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 28px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+}
+
+.paper-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.company-logo {
+    width: 42px;
+    height: 42px;
+    margin-bottom: 8px;
+}
+
+.paper-heading h2 {
+    font-size: 18px;
+}
+
+.invoice-title {
+    text-align: right;
+}
+
+.invoice-title h2 {
+    letter-spacing: 2px;
+    color: var(--accent);
+}
+
+.invoice-title p {
+    color: var(--muted);
+    font-size: 12px;
+    margin: 5px 0;
+}
+
+.paper hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 22px 0;
+}
+
+.client-details {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.client-details div {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.client-details small {
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 1px;
+}
+
+.client-details h3 {
+    font-size: 15px;
+    margin-top: 5px;
+}
+
+.client-details p {
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+
+/* ========================================
+   16. Invoice Preview Table
+======================================== */
+
+.preview-table th {
+    background: var(--accent-light);
+    color: var(--accent);
+    font-size: 10px;
+}
+
+.preview-table th,
+.preview-table td {
+    border-color: var(--border);
+    padding: 12px 6px;
+}
+
+.preview-table td {
+    font-size: 12px;
+}
+
+.paper .totals {
+    margin-top: 25px;
+}
+
+.paper .grand {
+    color: var(--accent);
+    border-color: var(--border);
+}
+
+
+/* ========================================
+   17. Payment Status
+======================================== */
+
+.pill {
+    display: inline-block;
+    border-radius: 20px;
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.pill.paid {
+    background: #e3f5e9;
+    color: #247447;
+}
+
+.pill.unpaid {
+    background: #fff1d9;
+    color: #946419;
+}
+
+
+/* ========================================
+   18. Terms and Conditions
+======================================== */
+
+.terms {
+    margin-top: 30px;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.terms h3 {
+    font-size: 12px;
+    color: var(--text);
+}
+
+.terms ul {
+    padding-left: 17px;
+}
+
+.terms li {
+    margin-bottom: 5px;
+}
+
+.thanks {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+    margin-top: 25px;
+}
+
+
+/* ========================================
+   19. Success and Error Messages
+======================================== */
+
+#message {
+    padding: 14px;
+    border: 1px solid #b9dfcc;
+    background: #e8f7ee;
+    color: #246b43;
+    border-radius: 7px;
+    margin-bottom: 20px;
+    font-size: 13px;
+}
+
+#message.error {
+    background: #fff0f0;
+    border-color: #efc3c3;
+    color: #b32e2e;
+}
+
+
+/* ========================================
+   20. Footer
+======================================== */
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 25px 6%;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--muted);
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+
+/* ========================================
+   21. Tablet Responsiveness
+======================================== */
+
+@media (max-width: 1000px) {
+
+    .workspace {
+        grid-template-columns: 1fr;
+    }
+
+    .preview {
+        position: static;
+    }
+
+    .paper {
+        max-width: 700px;
+        margin: auto;
+    }
+
+}
+
+
+/* ========================================
+   22. Mobile Responsiveness
+======================================== */
+
+@media (max-width: 600px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    main {
+        padding: 25px 4%;
+    }
+
+    .hero h1 {
+        letter-spacing: -1px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 18px;
+    }
+
+    .panel, .paper {
+        padding: 18px;
+    }
+
+    .form-grid,
+    .item-form,
+    .billing {
+        grid-template-columns: 1fr;
+    }
+
+    .toolbar,
+    .invoice-actions {
+        flex-direction: column;
+    }
+
+    .toolbar input,
+    .toolbar select {
+        width: 100%;
+    }
+
+    .paper-heading h2 {
+        font-size: 15px;
+    }
+
+    footer {
+        flex-direction: column;
+        text-align: center;
+    }
+
+}
+
+
+/* ========================================
+   23. Print and Save as PDF
+======================================== */
+
+@media print {
+
+    @page {
+        margin: 12mm;
+    }
+
+    body {
+        background: white;
+        color: black;
+    }
+
+    .navbar,
+    .hero,
+    .stats,
+    #message,
+    .editor,
+    #history,
+    .preview-label,
+    footer {
+        display: none !important;
+    }
+
+    main {
+        padding: 0;
+        max-width: none;
+    }
+
+    .workspace {
+        display: block;
+    }
+
+    .preview {
+        position: static;
+        width: 100%;
+    }
+
+    .paper {
+        margin: 0;
+        padding: 0;
+        max-width: none;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .table-wrapper {
+        overflow: visible;
+    }
+
+    tr, .totals, .terms {
+        break-inside: avoid;
+    }
+
+}

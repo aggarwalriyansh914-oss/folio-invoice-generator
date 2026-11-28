@@ -1,0 +1,411 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Folio | Freelance Invoice Generator</title>
+
+    <link rel="icon" href="logo.svg">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+
+    <header class="navbar">
+
+        <a href="#" class="brand">
+            <img src="logo.svg" alt="Folio logo">
+            <span>folio.</span>
+        </a>
+
+        <nav>
+            <button id="createTab" class="nav-button active">
+                Create Invoice
+            </button>
+
+            <button id="historyTab" class="nav-button">
+                Saved Invoices
+            </button>
+        </nav>
+
+    </header>
+
+    <main>
+
+        <!-- Introduction -->
+
+        <section class="hero">
+
+            <p class="eyebrow">PIXEL STUDIO / WORKSPACE</p>
+
+            <h1>
+                Your work deserves
+                <span>better invoices.</span>
+            </h1>
+
+            <p class="subtitle">
+                Create professional invoices, manage clients
+                and track payments in one place.
+            </p>
+
+        </section>
+
+        <!-- Dashboard -->
+
+        <section class="stats">
+
+            <article class="stat-card">
+                <p>Total Invoices</p>
+                <h2 id="count">0</h2>
+            </article>
+
+            <article class="stat-card">
+                <p>Payments Received</p>
+                <h2 id="paid" class="green">₹0</h2>
+            </article>
+
+            <article class="stat-card">
+                <p>Pending Payments</p>
+                <h2 id="unpaid">₹0</h2>
+            </article>
+
+        </section>
+
+        <p id="message" role="status" aria-live="polite" hidden></p>
+
+        <!-- Create Invoice Section -->
+
+        <section id="studio" class="workspace">
+
+            <div class="editor">
+
+                <!-- Invoice Details -->
+
+                <article class="panel">
+
+                    <div class="section-heading">
+                        <h2>Invoice Details</h2>
+
+                        <button id="newInvoice" class="secondary">
+                            + New Invoice
+                        </button>
+                    </div>
+
+                    <div class="form-grid">
+
+                        <label>
+                            Business Name
+                            <input id="business" type="text" readonly>
+                        </label>
+
+                        <label>
+                            Invoice Number
+                            <input id="number" type="text" readonly>
+                        </label>
+
+                        <label>
+                            Client Name
+                            <input id="client" type="text"
+                                   placeholder="Enter client name" required>
+                        </label>
+
+                        <label>
+                            Client Email
+                            <input id="email" type="email"
+                                   placeholder="client@example.com">
+                        </label>
+
+                        <label>
+                            Invoice Date
+                            <input id="date" type="date" required>
+                        </label>
+
+                        <label>
+                            Payment Status
+                            <select id="status">
+                                <option value="Unpaid">Unpaid</option>
+                                <option value="Paid">Paid</option>
+                            </select>
+                        </label>
+
+                    </div>
+
+                    <!-- External API -->
+
+                    <div class="api-section">
+
+                        <button id="fetchClients" class="secondary">
+                            Fetch Sample Clients
+                        </button>
+
+                        <select id="clients" aria-label="Sample clients" hidden>
+                            <option value="">Select a client</option>
+                        </select>
+
+                        <small>
+                            Sample clients are provided by JSONPlaceholder API.
+                        </small>
+
+                    </div>
+
+                </article>
+
+                <!-- Service Selection -->
+
+                <article class="panel">
+
+                    <h2>Services</h2>
+
+                    <p class="description">
+                        Select a service from our predefined catalogue.
+                    </p>
+
+                    <form id="itemForm" class="item-form">
+
+                        <label>
+                            Service
+                            <select id="itemName" required>
+                                <option value="">Select a service</option>
+                            </select>
+                        </label>
+
+                        <label>
+                            Rate (₹)
+                            <input id="rate" type="number" readonly>
+                        </label>
+
+                        <button type="submit">Add Service</button>
+
+                    </form>
+
+                    <!-- Search and Sort -->
+
+                    <div class="toolbar">
+
+                        <input id="search" type="search"
+                               aria-label="Search services"
+                               placeholder="Search services...">
+
+                        <select id="itemSort" aria-label="Sort services">
+                            <option value="none">Sort by total</option>
+                            <option value="high">High to low</option>
+                            <option value="low">Low to high</option>
+                        </select>
+
+                    </div>
+
+                    <!-- Added Services -->
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Service</th>
+                                    <th>Qty</th>
+                                    <th>Rate</th>
+                                    <th>Total</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="itemsBody"></tbody>
+
+                        </table>
+
+                    </div>
+
+                    <!-- GST and Totals -->
+
+                    <div class="billing">
+
+                        <label>
+                            GST Rate
+                            <select id="gst">
+                                <option value="0">0%</option>
+                                <option value="5">5%</option>
+                                <option value="12">12%</option>
+                                <option value="18" selected>18%</option>
+                                <option value="28">28%</option>
+                            </select>
+                        </label>
+
+                        <div id="totals" class="totals"></div>
+
+                    </div>
+
+                    <div class="invoice-actions">
+
+                        <button id="save">Save Invoice</button>
+
+                        <button id="printInvoice" class="secondary">
+                            Print / Save PDF
+                        </button>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+            <!-- Live Invoice Preview -->
+
+            <aside class="preview">
+
+                <p class="eyebrow preview-label">LIVE PREVIEW</p>
+
+                <article class="paper">
+
+                    <div class="paper-heading">
+
+                        <div>
+                            <img src="logo.svg" alt="Company logo"
+                                 class="company-logo">
+
+                            <h2 id="pBusiness">Pixel Studio</h2>
+                        </div>
+
+                        <div class="invoice-title">
+                            <h2>INVOICE</h2>
+                            <p id="pNumber"></p>
+                            <span id="pStatus" class="pill unpaid">
+                                Unpaid
+                            </span>
+                        </div>
+
+                    </div>
+
+                    <hr>
+
+                    <div class="client-details">
+
+                        <div>
+                            <small>BILLED TO</small>
+                            <h3 id="pClient">Client Name</h3>
+                            <p id="pEmail"></p>
+                        </div>
+
+                        <div>
+                            <small>ISSUED ON</small>
+                            <p id="pDate"></p>
+                        </div>
+
+                    </div>
+
+                    <div class="table-wrapper">
+
+                        <table class="preview-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Service</th>
+                                    <th>Qty</th>
+                                    <th>Rate</th>
+                                    <th>Amount</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="previewBody"></tbody>
+
+                        </table>
+
+                    </div>
+
+                    <div id="previewTotals" class="totals"></div>
+
+                    <div class="terms">
+
+                        <h3>Terms &amp; Conditions</h3>
+
+                        <ul>
+                            <li>All amounts are in Indian Rupees.</li>
+                            <li>Payment is due within 15 days.</li>
+                            <li>Applicable GST is included in the total.</li>
+                        </ul>
+
+                    </div>
+
+                    <p class="thanks">Thank you for your business.</p>
+
+                </article>
+
+            </aside>
+
+        </section>
+
+        <!-- Saved Invoices Section -->
+
+        <section id="history" class="panel" hidden>
+
+            <div class="section-heading">
+                <h2>Saved Invoices</h2>
+                <button id="back">Create Invoice</button>
+            </div>
+
+            <div class="toolbar history-toolbar">
+
+                <input id="clientSearch" type="search"
+                       aria-label="Search clients"
+                       placeholder="Search client name...">
+
+                <select id="filter" aria-label="Filter payment status">
+                    <option value="All">All Payments</option>
+                    <option value="Paid">Paid</option>
+                    <option value="Unpaid">Unpaid</option>
+                </select>
+
+                <select id="invoiceSort" aria-label="Sort invoices">
+                    <option value="high">Highest Amount</option>
+                    <option value="low">Lowest Amount</option>
+                </select>
+
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Invoice No.</th>
+                            <th>Client</th>
+                            <th>Date</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="historyBody"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+
+    <footer>
+        <p>folio. &copy; 2026 | Built for Pixel Studio</p>
+        <p>
+            Client data powered by
+            <a href="https://jsonplaceholder.typicode.com/"
+               target="_blank" rel="noopener noreferrer">
+                JSONPlaceholder
+            </a>
+        </p>
+    </footer>
+
+</body>
+
+</html>
